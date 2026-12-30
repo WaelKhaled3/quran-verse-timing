@@ -1,0 +1,7 @@
+This repository contains only original code, a JSON Schema and an invented example file.
+
+It ships NO verse timings and NO recitation audio. The example in data/ uses invented numbers and
+describes no recording.
+
+If you generate timings with this tool, the recording you time and the service you obtain timings
+from are yours to license. Read PROVENANCE.md before you publish anything generated with it.
