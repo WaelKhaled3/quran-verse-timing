@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/quran-verse-timing/timing.schema.json",
+  "title": "Verse timing file",
+  "description": "Word-level timings for one reciter and one surah, inside a single continuous recording.",
+  "type": "object",
+  "required": ["schema", "reader", "surah", "ayahs"],
+  "properties": {
+    "schema": {"const": 1},
+    "reader": {"type": "string", "minLength": 1, "description": "Identifier of the reciter the recording belongs to."},
+    "surah": {"type": "integer", "minimum": 1, "maximum": 114},
+    "note": {"type": "string"},
+    "ayahs": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[0-9]{1,3}:[0-9]{1,3}$": {
+          "type": "object",
+          "required": ["global", "source", "sha256", "listeningReviewed", "provenance", "segments"],
+          "properties": {
+            "global": {"type": "integer", "minimum": 1, "description": "Index of the verse in the whole book, 1..6236."},
+            "wordCount": {"type": "integer", "minimum": 1},
+            "source": {"type": "string", "pattern": "^https://"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Digest of the recording these timings describe."},
+            "listeningReviewed": {"const": true, "description": "A listener confirmed these spans against the recording."},
+            "provenance": {"type": "string", "minLength": 1},
+            "segments": {
+              "type": "array",
+              "minItems": 1,
+              "description": "One entry per word: [wordIndex, wordNumber, startMs, endMs].",
+              "items": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
